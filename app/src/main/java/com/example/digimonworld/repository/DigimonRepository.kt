@@ -7,7 +7,6 @@ import com.example.digimonworld.model.Digimon
 class DigimonRepository(
     private val api: DigimonApi = RetrofitProvider.digimonApi
 ) {
-
     suspend fun getAllDigimons(): List<Digimon> {
         return api.getAllDigimons()
     }

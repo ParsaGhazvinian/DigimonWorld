@@ -5,7 +5,6 @@ import retrofit2.converter.gson.GsonConverterFactory
 import kotlin.getValue
 
 private const val BASE_URL = "https://digimon-api.vercel.app/"
-
 object RetrofitProvider {
     val digimonApi: DigimonApi by lazy {
         Retrofit.Builder()

@@ -5,7 +5,6 @@ import retrofit2.http.GET
 import retrofit2.http.Path
 
 interface DigimonApi {
-
     @GET("api/digimon")
     suspend fun getAllDigimons(): List<Digimon>
 
