@@ -56,4 +56,11 @@ dependencies {
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
+
+    // Retrofit core library
+    implementation("com.squareup.retrofit2:retrofit:2.11.0")
+    // GSON converter factory to auto-parse JSON payloads
+    implementation("com.squareup.retrofit2:converter-gson:2.11.0")
+    // Architectural component for ViewModel state management
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.7")
 }
