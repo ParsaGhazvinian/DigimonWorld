@@ -1,5 +1,6 @@
 package com.example.digimonworld.screen
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -9,6 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.CenterAlignedTopAppBar
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -23,20 +25,24 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
+import com.example.digimonworld.DigimonDetailsState
+import com.example.digimonworld.DigimonListState
 import com.example.digimonworld.model.Digimon
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DigimonDetailScreen(
-    digimon: Digimon,
+    state: DigimonDetailsState,
     onBack: () -> Unit
 ) {
+//    val digimon: Digimon = state
+    val digimon = state.digimon
     Scaffold(
         topBar = {
             CenterAlignedTopAppBar(
                 title = {
                     Text(
-                        text = digimon.name
+                        text = digimon?.name ?: "Unavailable Name"
                     )
                 },
                 navigationIcon = {
@@ -52,49 +58,78 @@ fun DigimonDetailScreen(
             )
         }
     ) { padding ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding)
-                .padding(24.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            AsyncImage(
-                model = digimon.img,
-                contentDescription = digimon.name,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(260.dp),
+        when {
+            state.isLoading -> {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(padding),
+                    contentAlignment = Alignment.Center
+                ) {
+                    CircularProgressIndicator()
+                }
+            }
 
-                contentScale = ContentScale.Fit
-            )
-            Spacer(Modifier.height(28.dp))
-
-            Text(
-                text = digimon.name,
-                style = MaterialTheme.typography.headlineMedium,
-                fontWeight = FontWeight.Bold
-            )
-            Spacer(Modifier.height(24.dp))
-
-            ElevatedCard(
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Column(
-                    modifier = Modifier.padding(20.dp)
+            state.error != null -> {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(padding),
+                    contentAlignment = Alignment.Center
                 ) {
                     Text(
-                        "Level",
-                        style = MaterialTheme.typography.labelLarge
-                    )
-                    Spacer(Modifier.height(8.dp))
-
-                    Text(
-                        digimon.level,
-                        style = MaterialTheme.typography.titleLarge
+                        text = state.error ?: "Unknown error"
                     )
                 }
             }
+
+            state.digimon != null -> {
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(padding)
+                        .padding(24.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    AsyncImage(
+                        model = digimon.img,
+                        contentDescription = digimon.name,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(260.dp),
+
+                        contentScale = ContentScale.Fit
+                    )
+                    Spacer(Modifier.height(28.dp))
+
+                    Text(
+                        text = digimon.name,
+                        style = MaterialTheme.typography.headlineMedium,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Spacer(Modifier.height(24.dp))
+
+                    ElevatedCard(
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(20.dp)
+                        ) {
+                            Text(
+                                "Level",
+                                style = MaterialTheme.typography.labelLarge
+                            )
+                            Spacer(Modifier.height(8.dp))
+
+                            Text(
+                                digimon.level,
+                                style = MaterialTheme.typography.titleLarge
+                            )
+                        }
+                    }
+                }
+            }
         }
+
     }
 }

@@ -45,7 +45,8 @@ class DigimonListViewModel(
                 val result = api.getAllDigimons()
                 _state.update {
                     it.copy(
-                        digimons = result
+                        digimons = result,
+                        error = null
                     )
                 }
             } catch (e: Exception) {

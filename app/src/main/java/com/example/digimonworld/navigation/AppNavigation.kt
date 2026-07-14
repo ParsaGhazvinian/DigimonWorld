@@ -20,7 +20,6 @@ import com.example.digimonworld.DigimonListViewModel
 
 @Composable
 fun AppNavigation(
-//    digimons: List<Digimon>
 ) {
     val navController = rememberNavController()
 
@@ -32,9 +31,11 @@ fun AppNavigation(
             val viewModel: DigimonListViewModel = viewModel()
             val state by viewModel.state.collectAsState()
             LaunchedEffect(Unit) {
-                viewModel.onIntent(
-                    DigimonListIntent.LoadDigimons
-                )
+                if (state.digimons.isEmpty()) {
+                    viewModel.onIntent(
+                        DigimonListIntent.LoadDigimons
+                    )
+                }
             }
             LaunchedEffect(Unit) {
                 viewModel.event.collect { event ->
@@ -49,7 +50,7 @@ fun AppNavigation(
             }
 
             DigimonListScreen(
-                digimons = state.digimons,
+                state = state,
                 onDigimonClick = { digimon ->
                     viewModel.onIntent(
                         DigimonListIntent.SelectDigimon(
@@ -73,7 +74,7 @@ fun AppNavigation(
             }
             state.digimon?.let { digimon ->
                 DigimonDetailScreen(
-                    digimon = digimon,
+                    state = state,
                     onBack = {
                         navController.popBackStack()
                     }

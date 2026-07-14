@@ -36,7 +36,8 @@ class DigimonDetailsViewModel(
                     api.getDigimonByName(name)
                 _state.update {
                     it.copy(
-                        digimon = result.firstOrNull()
+                        digimon = result.firstOrNull(),
+                        error = null
                     )
                 }
             } catch (e: Exception) {
