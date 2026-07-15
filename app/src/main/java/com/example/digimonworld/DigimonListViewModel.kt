@@ -2,6 +2,7 @@ package com.example.digimonworld
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.digimonworld.model.Digimon
 import com.example.digimonworld.repository.DigimonRepository
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -18,6 +19,7 @@ class DigimonListViewModel(
     private val _event = MutableSharedFlow<DigimonListEvent>()
     val event = _event.asSharedFlow()
 
+    private var originalDigimons = emptyList<Digimon>()
     fun onIntent(intent: DigimonListIntent) {
         when (intent) {
             DigimonListIntent.LoadDigimons -> {
@@ -29,6 +31,9 @@ class DigimonListViewModel(
                         DigimonListEvent.NavigateToDetails(intent.name)
                     )
                 }
+            }
+            is DigimonListIntent.SortDigimons -> {
+                sortDigimons(intent.sortType)
             }
         }
     }
@@ -43,6 +48,7 @@ class DigimonListViewModel(
 
             try {
                 val result = api.getAllDigimons()
+                originalDigimons = result
                 _state.update {
                     it.copy(
                         digimons = result,
@@ -66,5 +72,40 @@ class DigimonListViewModel(
         }
 
     }
-
+    private fun sortDigimons(sortType: SortType) {
+        val sortedList = when (sortType) {
+            SortType.DEFAULT -> {
+                originalDigimons
+            }
+            SortType.LEVEL_ASC -> {
+                originalDigimons.sortedBy {
+                    levelValue(it.level)
+                }
+            }
+            SortType.LEVEL_DESC -> {
+                originalDigimons.sortedByDescending {
+                    levelValue(it.level)
+                }
+            }
+        }
+        _state.update {
+            it.copy(
+                digimons = sortedList,
+                sortType = sortType
+            )
+        }
+    }
+    private fun levelValue(level: String): Int {
+        return when(level) {
+            "Fresh" -> 0
+            "In Training" -> 1
+            "Training" -> 2
+            "Rookie" -> 3
+            "Armor" -> 4
+            "Champion" -> 5
+            "Ultimate" -> 6
+            "Mega" -> 7
+            else -> Int.MAX_VALUE
+        }
+    }
 }

@@ -57,6 +57,11 @@ fun AppNavigation(
                             digimon.name
                         )
                     )
+                },
+                onSortClick = {
+                    viewModel.onIntent(
+                        DigimonListIntent.SortDigimons(it)
+                    )
                 }
             )
         }

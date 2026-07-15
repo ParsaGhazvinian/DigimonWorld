@@ -70,4 +70,7 @@ dependencies {
     implementation("io.coil-kt:coil-compose:2.7.0")
     // serialization
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
+    // more icon
+    implementation("androidx.compose.material:material-icons-extended")
+
 }
