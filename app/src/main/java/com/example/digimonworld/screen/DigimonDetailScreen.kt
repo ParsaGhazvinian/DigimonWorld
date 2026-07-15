@@ -35,8 +35,8 @@ fun DigimonDetailScreen(
     state: DigimonDetailsState,
     onBack: () -> Unit
 ) {
-//    val digimon: Digimon = state
     val digimon = state.digimon
+
     Scaffold(
         topBar = {
             CenterAlignedTopAppBar(

@@ -13,5 +13,3 @@ data class DigimonDetailsState(
     val digimon: Digimon? = null,
     val error: String? = null
 )
-
-sealed interface DigimonDetailsEvent

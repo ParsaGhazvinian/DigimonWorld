@@ -39,10 +39,6 @@ fun DigimonListScreen(
     onDigimonClick: (Digimon) -> Unit,
     onSortClick: (SortType) -> Unit
 ) {
-    var menuExpanded by remember {
-        mutableStateOf(false)
-    }
-
     Scaffold(
         topBar = {
             CenterAlignedTopAppBar(
